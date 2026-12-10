@@ -26,9 +26,9 @@ flowchart LR
 
 | 단계 | 프로젝트 구분 | 레포지토리 링크 | 핵심 요약 | 진행 상태 |
 | :---: | :--- | :--- | :--- | :---: |
-| **Phase 1** | **Web IDE & 코딩 문제 UI (Frontend)** | **[Solvexa-HQ/cloud-web-ide](https://github.com/Solvexa-HQ/cloud-web-ide)** | 프로그래머스 스타일 3분할 에디터, 코딩 문제 20종, **원클릭 예제 채점(PASS/FAIL) & 풀이 완료(✅) 진행률**, `stdin` 입력/실행시간, Supabase 정규화 DB(RLS) | 🟢 **운영 및 고도화 중 (v1.9)** |
-| **Phase 2** | **백엔드 실행 서버 & 인프라 (Backend)** | **[Solvexa-HQ/cloud-ide-backend](https://github.com/Solvexa-HQ/cloud-ide-backend)** | AWS EC2 FastAPI WAS, 4개 언어(Python/Java/C++/Kotlin) 비루트·읽기전용 Docker 샌드박스, JWT 검증, Rate Limit, 깡통 서버 A-to-Z 구축 문서(`docs/`) | 🟢 **운영 및 문서화 완료 (v1.1)** |
-| **Phase 3** | **코딩 검증 프로세스 설계 (Judge Docs)** | **[Solvexa-HQ/code-judge-engine](https://github.com/Solvexa-HQ/code-judge-engine)** | Stage 1(기초 출력 비교) → Stage 2(테스트 하네스 검증) → Stage 3(비동기 채점 큐) 아키텍처, 6대 판정 코드 기준 및 제출 DB 확장 설계 문서 | 🟢 **Stage 1 적용 · 설계 문서화 완료** |
+| **Phase 1** | **Web IDE & 코딩 문제 UI (Frontend)** | **[Solvexa-HQ/cloud-web-ide](https://github.com/Solvexa-HQ/cloud-web-ide)** | 프로그래머스 스타일 3분할 에디터, 코딩 문제 20종, **원클릭 예제 채점(PASS/FAIL) & 풀이 완료(✅)**, Redis 큐 비동기 폴링·대기 순번, `stdin`/실행시간, Supabase 정규화 DB | 🟢 **운영 및 고도화 중 (v2.0)** |
+| **Phase 2** | **백엔드 실행 서버 & 인프라 (Backend)** | **[Solvexa-HQ/cloud-ide-backend](https://github.com/Solvexa-HQ/cloud-ide-backend)** | **Redis FIFO Queue + 독립 Sandbox Worker**, 4개 언어 비루트 Docker 샌드박스, JWT 검증, EC2 자원 다이어트(91MB), 깡통 서버 & **멀티 프로젝트 Nginx 라우팅 가이드** | 🟢 **운영 및 고도화 완료 (v2.0)** |
+| **Phase 3** | **코딩 검증 프로세스 설계 (Judge Docs)** | **[Solvexa-HQ/code-judge-engine](https://github.com/Solvexa-HQ/code-judge-engine)** | Stage 1(기초 출력 비교) → Stage 2(테스트 하네스 검증) → Stage 3(Redis 비동기 채점 큐 기반 구축 완료) 아키텍처, 6대 판정 코드 기준 및 제출 DB 확장 설계 문서 | 🟢 **Stage 1·3 기반 적용 완료** |
 
 ---
 
