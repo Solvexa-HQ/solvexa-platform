@@ -22,8 +22,8 @@ flowchart TD
         P3 -.-> P2
     end
 
-    subgraph PJ2["📝 Project 2: PSAT 자료해석 태블릿 실전 풀이 플랫폼"]
-        PSAT["iPad · Galaxy Tab 펜 필기 샌드박스\n& 약점 진단 대시보드\n(Solvexa-HQ/psat-study-platform)"]
+    subgraph PJ2["📝 Project 2: PSAT 전 과목 태블릿 실전 풀이 플랫폼"]
+        PSAT["언어논리·자료해석·상황판단 28문항\niPad·Galaxy Tab 펜 필기 & 약점 대시보드\n(Solvexa-HQ/psat-study-platform)"]
     end
 
     HQ --> PJ1
@@ -33,7 +33,7 @@ flowchart TD
 | 프로젝트 | 분야 | 핵심 레포지토리 | 주요 기술 스택 | 진행 상태 |
 | :---: | :--- | :--- | :--- | :---: |
 | **Project 1** | **코딩 교육 · 알고리즘 실습** | [`cloud-web-ide`](https://github.com/Solvexa-HQ/cloud-web-ide) · [`cloud-ide-backend`](https://github.com/Solvexa-HQ/cloud-ide-backend) · [`code-judge-engine`](https://github.com/Solvexa-HQ/code-judge-engine) | React, FastAPI, Redis Queue, Docker Sandbox, Supabase | 🟢 **운영 및 고도화 중 (`v2.0`)** |
-| **Project 2** | **PSAT 자료해석 · 태블릿 학습** | [`psat-study-platform`](https://github.com/Solvexa-HQ/psat-study-platform) | React (TS), HTML5 Canvas (`PointerEvent`), Spring Boot 3, PostgreSQL (JSONB) | 🟡 **기획 및 아키텍처 설계 완료 (`v0.1`)** |
+| **Project 2** | **PSAT 전 과목 · 태블릿 학습** | [`psat-study-platform`](https://github.com/Solvexa-HQ/psat-study-platform) | React 19 (TS), HTML5 Canvas (`PointerEvent`), Recharts, Spring Boot 3.4 (JDBC), PostgreSQL (JSONB), CloudFront | 🟢 **운영 배포 완료 (`v0.7`)** |
 
 ---
 
@@ -75,19 +75,23 @@ flowchart TD
 
 ---
 
-# 📝 Project 2. PSAT 자료해석 실전 풀이 & 필기 샌드박스 (`Solvexa-HQ/psat-study-platform`)
+# 📝 Project 2. PSAT 전 과목 실전 풀이 & 태블릿 필기 샌드박스 (`Solvexa-HQ/psat-study-platform`)
 
-> **아이패드(Apple Pencil) · 갤럭시 탭(S Pen) 수험생을 위한 PSAT 자료해석 전용 실전 풀이, 저지연 펜 필기 및 약점 진단 웹 플랫폼**  
-> 종이 시험지와 일반 PDF 필기 앱의 한계를 넘어, **통계표 직접 하이라이트 + 스타일러스 필기 + 문항별 풀이 행동 로그 수집 + 취약 유형 자동 진단**을 하나의 태블릿 워크스페이스에 통합합니다.
+> **아이패드(Apple Pencil) · 갤럭시 탭(S Pen) 수험생을 위한 PSAT 전 과목(언어논리 · 자료해석 · 상황판단) 실전 풀이, 저지연 펜 필기, 어림산 검증 및 약점 진단 웹 플랫폼**  
+> 종이 시험지와 일반 PDF 필기 앱의 한계를 넘어, **통계표 직접 하이라이트 + 스타일러스 팜 리젝션 필기 + 행동 로그 수집 + Recharts 약점 진단 + 에빙하우스 오답 복습 큐**를 하나의 태블릿 워크스페이스에 통합했습니다.
 
-- **레포지토리 바로가기**: **[https://github.com/Solvexa-HQ/psat-study-platform](https://github.com/Solvexa-HQ/psat-study-platform)** (`v0.1` 아키텍처 설계 완료)
-- **핵심 기획 및 설계 사항**:
-  - **태블릿 스타일러스 네이티브급 UX**: `PointerEvent.pointerType`으로 **펜(`pen`)과 손가락(`touch`)을 자동 구분**하여 모드 전환 없이 펜 필기(팜 리젝션·120Hz `getCoalescedEvents`)와 표 행/열 하이라이트·스크롤을 동시에 지원
-  - **실전 모드 vs 복습 모드(어림산 검증기)**: 2분 30초 경고 타이머·선지 `O/X/?` 소거·계산 스크래치패드로 실전 시험을 재현하고, 채점 후 복습 모드에서 두 셀 클릭만으로 정확한 증가율(%)·비중·가중평균을 검증
-  - **행동 로깅 & 약점 진단 대시보드**: 소요 시간, 선지 변경 타임라인, 자료 유형(표/그래프/보고서) 및 계산 유형(N:M 태그)별 정답률을 Recharts로 시각화하고 에빙하우스 망각곡선 기반 오답 복습 주기 관리
-  - **경량 Spring Boot 3 & 프리티어 0원 공존 인프라**: Java 17 JRE Alpine + `UseSerialGC` 경량 JVM 튜닝 + GitHub Actions/GHCR 원격 빌드 파이프라인을 통해 기존 Project 1 EC2 위에서 Nginx 가상 호스트로 0원 공존 설계
-- **상세 설계 문서 (`docs/`)**:
-  - [1. MVP 기능 명세 및 태블릿 펜 UX 설계](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/PRODUCT_SPEC.md)
-  - [2. 정규화 데이터베이스(JSONB) 및 정답/필기 수직 분할 보안 설계](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/DATABASE_SCHEMA.md)
-  - [3. 경량 Spring Boot 3 및 1대 EC2 공존 인프라 설계](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/INFRA_AND_DEPLOYMENT.md)
-  - [4. 단계별 MVP 개발 로드맵 및 리스크 대응 전략](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/ROADMAP.md)
+- **레포지토리 바로가기**: **[https://github.com/Solvexa-HQ/psat-study-platform](https://github.com/Solvexa-HQ/psat-study-platform)** (`v0.7` AWS CloudFront HTTPS · EC2 · Supabase 운영 배포 완료)
+- **핵심 구현 완료 사항**:
+  - **PSAT 3과목 28문항 기출 은행 & 탐색기**: 2026년 7급 전 과목(언어논리 5 · 자료해석 7 · 상황판단 5) 및 2025·2024·2023 기출을 과목별·연도별·시험 종류별·유형별로 필터링 및 묶어보기 지원
+  - **태블릿 스타일러스 네이티브급 UX**: `PointerEvent.pointerType`으로 **펜(`pen`)과 손가락(`touch`)을 자동 분리**하여 팜 리젝션·120Hz `getCoalescedEvents` + `perfect-freehand` 저지연 필기, 정규화 비율 좌표 복원 및 통계표 행/열 하이라이트 동시 제공
+  - **실전 모드 vs 복습 모드(어림산 검증기)**: 2분 30초 경고 타이머·선지 `O/X/?` 소거·자유 필기 계산 패드로 실전 시험을 재현하고, 채점 후 복습 모드에서 실전 필기 복원 및 두 셀 클릭 기반 정확한 증감률(%)·비중·배수 검증
+  - **Recharts 약점 진단 대시보드 & 에빙하우스 복습 큐**: 자료 유형·11개 추론/계산 유형별 정답률과 150초 목표선 비교 시각화('시간 잡아먹는 취약 유형' 자동 경고) + `1→3→7→14→30일` 에빙하우스 복습 스케줄러 API·UI
+  - **경량 Spring Boot 3.4 & 프리티어 0원 공존 인프라**: Hibernate를 제외한 Spring JDBC + `UseSerialGC` 튜닝 + GitHub Actions/GHCR 원격 빌드로 기존 Project 1 EC2 위에서 **실측 `152 MiB / 320 MiB`** 안정 공존 달성, 프론트엔드는 AWS S3 + CloudFront HTTPS 자동 배포
+- **상세 문서 (`docs/`)**:
+  - [1. 제품 기능 명세 및 태블릿 펜 UX (`docs/PRODUCT_SPEC.md`)](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/PRODUCT_SPEC.md)
+  - [2. 정규화 DB(JSONB) 및 정답/필기 수직 분할 보안 설계 (`docs/DATABASE_SCHEMA.md`)](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/DATABASE_SCHEMA.md)
+  - [3. 경량 Spring Boot 3 · EC2 공존 & CloudFront 인프라 (`docs/INFRA_AND_DEPLOYMENT.md`)](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/INFRA_AND_DEPLOYMENT.md)
+  - [4. 트러블슈팅 가이드 (`docs/TROUBLESHOOTING.md`)](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/TROUBLESHOOTING.md)
+  - [5. 협업 및 로컬 개발 가이드 (`docs/COLLABORATION_GUIDE.md`)](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/COLLABORATION_GUIDE.md)
+  - [6. 단계별 개발 로드맵 (`docs/ROADMAP.md`)](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/ROADMAP.md)
+  - [7. 변경 이력 (`docs/CHANGELOG.md`)](https://github.com/Solvexa-HQ/psat-study-platform/blob/main/docs/CHANGELOG.md)
